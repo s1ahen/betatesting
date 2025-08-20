@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24QuickCharts</title>
+    <!-- Add these lines for favicon support -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <!-- Existing style links -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Unified Header -->
+  <div class="header">
+    <div class="header-content">
+      <div class="website-title">
+        <h1>24QuickCharts</h1>
+      </div>
+      
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="Enter airport code (e.g., IRFD)">
+        <button id="search-button" onclick="loadCharts()"><i class="fas fa-search"></i> Search</button>
+        <div id="search-results" class="search-results"></div>
+      </div>
+      
+      <div class="right-side-header">
+        <div id="current-airport-display"></div>
+        <button id="toggle-search" class="icon-button">
+          <i class="fa-solid fa-plane-departure"></i>
+        </button>
+      </div>      
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="button-row">
+      <div class="button-container">
+        <button class="nav-button" data-color="red" onclick="selectButton('GEN')">GEN</button>
+        <div class="underline" style="background-color: red;"></div>
+      </div>
+      <div class="button-container">
+        <button class="nav-button" data-color="hotpink" onclick="selectButton('GND')">GND</button>
+        <div class="underline" style="background-color: hotpink;"></div>
+      </div>
+      <div class="button-container">
+        <button class="nav-button" data-color="purple" onclick="selectButton('SID')">SID</button>
+        <div class="underline" style="background-color: purple;"></div>
+      </div>
+      <div class="button-container">
+        <button class="nav-button" data-color="cyan" onclick="selectButton('STAR')">STAR</button>
+        <div class="underline" style="background-color: cyan;"></div>
+      </div>
+      <div class="button-container">
+        <button class="nav-button" data-color="green" onclick="selectButton('APP')">APP</button>
+        <div class="underline" style="background-color: green;"></div>
+      </div>
+    </div>
+
+    <!-- Author Dropdown -->
+    <div class="dropdown-container" id="author-dropdown-container" style="display: none;">
+      <select id="author-dropdown" onchange="selectAuthor()">
+        <option value="">Select Author</option>
+      </select>
+    </div>
+
+    <!-- Chart Display Areas -->
+    <div id="chart-display-default" class="chart-display"></div>
+    <div id="chart-display-gen-gnd" class="chart-display-gen-gnd" style="display: none;"></div>
+
+    <!-- Sidebar Footer -->
+<!-- Sidebar Footer -->
+<div class="sidebar-footer">
+    <p>24QuickCharts</p>
+</div>
+  </div>
+
+  <!-- Action Buttons (Bottom Right) -->
+  <a href="https://discord.gg/HCXeChs4Ye" target="_blank" class="action-button discord-button">
+    <i class="fab fa-discord"></i>
+  </a>
+
+  <button id="show-pinned" class="action-button" style="right: 80px;">
+    <i class="fas fa-thumbtack"></i>
+  </button>
+
+  <button id="theme-toggle" class="action-button">
+    <i class="fas fa-adjust"></i>
+  </button>
+
+  <button id="credits-toggle" class="action-button" style="right: 145px;">
+    <i class="fas fa-info-circle"></i>
+  </button>
+
+  <!-- Image Viewer -->
+  <div class="image-viewer" id="image-viewer">
+    <img id="image-display" src="" alt="Chart Image">
+    <button class="close-image" onclick="closeImageViewer()"><i class="fas fa-times"></i></button>
+    <button class="recenter-button" onclick="recenterImage()">
+      <i class="fas fa-crosshairs"></i>
+    </button>
+  </div>
+
+<!-- Pinned Charts Sidebar -->
+<div class="pinned-sidebar" id="pinned-sidebar">
+  <div class="pinned-header">
+    <h2>Pinned Charts</h2>
+    <button class="close-pinned" onclick="togglePinnedSidebar()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div id="pinned-charts-list" class="pinned-list"></div>
+</div>
+
+  <!-- Credits Modal -->
+  <div id="credits-overlay" class="credits-overlay">
+    <div class="credits-content">
+      <button class="close-credits" onclick="toggleCredits(false)">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2>Credits</h2>
+
+      <p>This project includes charts created by members of the ATC24 Community and PTFS Staff.</p>
+
+      <ul>
+        <li>
+          All Ground Charts/Airport Diagrams under the GND button selection are available at 
+          <a href="https://github.com/Treelon/ptfs-charts" target="_blank">Treelon's GitHub</a>, and are licensed under the CC BY SA 4.0.
+        </li>
+      </ul>
+
+      <ul>
+        <li>
+          Are you in need of a one-stop shop for ATC24/PTFS Tools? Join 
+          <a href="https://discord.gg/8XNJ9FyxNs" target="_blank">24Hub</a> for mutliple community created resources for both pilots and controllers.
+        </li>
+      </ul>
+
+      <h3>Chart & Project Contributors</h3>
+      <ul>
+        <li>delt7a & s1ahen – Frontend Scripting</li>
+        <li>sweet_kid & sxelent (AeroNav) – Chart Authors</li>
+        <li>VilleTheDude – Chart Author</li>
+        <li>MRGEARZ – Chart Author</li>
+        <li>userwastaken & nikita39gamer – Chart Authors</li>
+        <li>Wilek10 – Chart Authors</li>
+        <li>Alisoe – Chart Author</li>
+        <li>PLUTONFORDO – Chart Author</li>
+        <li>GalaxyON_1 – Chart Author</li>
+        <li>Natto – Chart Author</li>
+        <li>JTV13 – Chart Author</li>
+        <li>tiaguinho_2009 – Chart Author</li>
+        <li>FormicAcid – Chart Author</li>
+        <li>ezydubbs – Chart Author</li>
+        <li>Aloha516 – Chart Author</li>
+        <li>Greek_dutchman – Chart Author</li>
+        <li>Midwest Avgeek – Chart Author</li>
+        <li>p1anes – Chart Author</li>
+        <li>Majuki – Chart Author</li>
+      </ul>
+
+      <div style="margin-top: 20px; font-size: 0.9em; color: #666; border-top: 1px solid #ddd; padding-top: 10px;">
+        More detailed credits and contributions can be found on the <a href="https://github.com/atc24resources/24QuickCharts/" target="_blank">GitHub repository</a>. Bare in mind that we don't take any credit for creating any of the charts used in this program, we are only functioning as a database making it easier for people to find charts created by different authors.
+      </div>
+    </div>
+  </div>
+
+    <!-- Update Modal -->
+  <div id="update-modal-overlay" class="update-modal-overlay" aria-hidden="true">
+    <!-- ...existing code... -->
+    <div class="update-modal" role="dialog" aria-modal="true" aria-labelledby="update-title">
+      <button class="update-close-x" aria-label="Close update" onclick="document.getElementById('update-close').click()">×</button>
+
+      <div class="update-header">
+        <h2 id="update-title">Update</h2>
+        <div class="meta" id="update-version">Version: </div>
+      </div>
+    <!-- ...existing code... -->
+
+      <hr class="update-separator">
+
+      <div id="update-body" class="update-body">
+        <p class="intro">Welcome to 24SmartCharts — here's what's new in this release:</p>
+        <div class="update-features">
+          <ul>
+            <li>Remade the full Chart viewer. We have now gone from a PDF viewer to a Image viewer running JPEG images. </li>
+            <li>Remade the pin function, now it's a sidebar instead of a modal. </li>
+            <li>Majuki's IZOL charts have been added</li>
+            <li>Aeronav 2502 Cycle updated charts added/changed</li>
+            <li>Added Update Modal</li>
+            <li>Touchups on the light/dark mode function.</li>
+            <!-- add more <li> items as needed -->
+          </ul>
+        </div>
+      </div>
+
+<div class="actions">
+  <button id="update-close" class="btn primary">Close</button>
+</div>
+
+      <div class="update-footer">
+        <a class="modal-discord" href="https://discord.gg/HCXeChs4Ye" target="_blank" rel="noopener">
+          <i class="fab fa-discord"></i> Join our Discord
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="version.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
